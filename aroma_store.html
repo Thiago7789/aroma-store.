@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aroma Store: descubrí perfumes para cada ocasión.">
+<title>Aroma Store | Perfumería</title>
+<style>
+:root{--ink:#211b1b;--muted:#746b68;--cream:#faf6f0;--gold:#b68a54;--line:#eadfd3;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#faf6f0ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:1px}.logo span{color:var(--gold)}
+nav{display:flex;gap:25px}nav a{color:var(--ink);text-decoration:none;font-size:14px}
+.cart{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 15px;cursor:pointer}
+.hero{max-width:1160px;margin:34px auto 55px;padding:0 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+.hero-copy{padding:40px 0}.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-size:11px;font-weight:bold}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(42px,6vw,72px);line-height:1.04;margin:18px 0}
+.hero p{color:var(--muted);line-height:1.7;max-width:430px}
+.cta{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:14px 23px;border-radius:3px;margin-top:16px;font-size:14px}
+.hero-art{min-height:390px;border-radius:5px;background:linear-gradient(135deg,#e9d9c5,#b98d69);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff80;border-radius:50%}
+.bottle{width:145px;height:220px;border-radius:24px 24px 35px 35px;background:linear-gradient(90deg,#d7b27d,#f4e3c6 45%,#b78c5d);box-shadow:25px 28px 35px #5d3d2d55;position:relative;z-index:1;border:1px solid #fff8}
+.bottle:before{content:"";position:absolute;width:53px;height:42px;left:45px;top:-42px;background:linear-gradient(90deg,#a67b4d,#e8d0a6,#a67b4d);border-radius:5px 5px 0 0}
+.bottle:after{content:"AROMA\\A PARFUM";white-space:pre;position:absolute;left:0;right:0;top:90px;text-align:center;font:11px Georgia;color:#725238;letter-spacing:2px;line-height:1.8}
+.section{max-width:1160px;margin:0 auto;padding:20px 24px 65px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+h2{font:normal 36px Georgia;margin:8px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;padding:9px 14px;border-radius:30px;cursor:pointer;color:var(--muted)}
+.filters button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:white;border:1px solid var(--line);padding:13px;transition:transform .2s}
+.product:hover{transform:translateY(-4px)}
+.product-art{height:225px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#eee3d6,#d7c1a8);position:relative;overflow:hidden}
+.product-art.alt2{background:linear-gradient(145deg,#e5e1d7,#b7b09e)}.product-art.alt3{background:linear-gradient(145deg,#eadde0,#c99fa9)}
+.mini-bottle{width:78px;height:125px;border-radius:12px 12px 20px 20px;background:linear-gradient(90deg,#9d7652,#f0d6a8 48%,#9b714d);position:relative;box-shadow:12px 16px 18px #49321f44}
+.mini-bottle:before{content:"";position:absolute;width:29px;height:23px;left:24px;top:-23px;background:#bba17d;border-radius:4px 4px 0 0}
+.mini-bottle:after{content:"PARFUM";position:absolute;top:55px;left:0;right:0;text-align:center;font:9px Georgia;letter-spacing:1px;color:#634b34}
+.product-info{padding:15px 4px 5px}.tag{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:1.5px}
+.product h3{font:normal 21px Georgia;margin:8px 0}.desc{color:var(--muted);font-size:13px;min-height:34px}
+.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.price{font-weight:bold}
+.add{background:var(--ink);color:white;border:0;border-radius:3px;padding:10px 13px;cursor:pointer}
+.about{background:#eee5da;padding:45px 24px;text-align:center}.about p{max-width:600px;margin:10px auto;color:var(--muted);line-height:1.7}
+footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:12px}
+#cartPanel{display:none;position:fixed;z-index:10;right:18px;top:78px;width:min(360px,calc(100vw - 36px));background:white;border:1px solid var(--line);box-shadow:0 15px 45px #0002;padding:20px}
+#cartPanel.open{display:block}.cartline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.checkout{display:block;text-align:center;background:#26734b;color:white;text-decoration:none;padding:13px;margin-top:16px}
+.empty{color:var(--muted);font-size:14px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;margin-top:10px;gap:15px}.hero-copy{padding:25px 0 0}.hero-art{min-height:290px}.grid{grid-template-columns:repeat(2,1fr)}.product-art{height:175px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:470px){.grid{grid-template-columns:1fr}.product-art{height:220px}.logo{font-size:22px}h2{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">AROMA <span>STORE</span></div>
+  <nav><a href="#inicio">Inicio</a><a href="#catalogo">Perfumes</a><a href="#nosotros">Nosotros</a></nav>
+  <button class="cart" id="cartButton">🛍️ Carrito (<span id="count">0</span>)</button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy"><div class="eyebrow">Tu esencia, tu estilo</div>
+    <h1>Un aroma que habla de vos.</h1>
+    <p>Encontrá tu próximo perfume favorito. Explorá nuestra selección y elegí una fragancia para cada momento.</p>
+    <a class="cta" href="#catalogo">VER PERFUMES</a>
+  </div>
+  <div class="hero-art" aria-label="Ilustración decorativa de un frasco de perfume"><div class="bottle"></div></div>
+</section>
+<section class="section" id="catalogo">
+  <div class="section-head"><div><div class="eyebrow">Nuestra selección</div><h2>Perfumes destacados</h2></div>
+    <div class="filters"><button class="active" data-filter="Todos">Todos</button><button data-filter="Femenino">Femeninos</button><button data-filter="Masculino">Masculinos</button><button data-filter="Unisex">Unisex</button></div>
+  </div>
+  <div class="grid" id="products"></div>
+</section>
+<section class="about" id="nosotros"><div class="eyebrow">Sobre nosotros</div><h2>Encontrá tu esencia</h2><p>En Aroma Store creemos que cada fragancia cuenta una historia. Queremos ayudarte a encontrar ese aroma especial para vos o para regalar.</p></section>
+</main>
+<footer>© 2026 Aroma Store · Todos los derechos reservados</footer>
+<aside id="cartPanel"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:Georgia;font-weight:normal;margin:0">Tu carrito</h3><button id="closeCart" style="border:0;background:none;font-size:20px;cursor:pointer">×</button></div>
+  <div id="cartItems" style="margin-top:12px"><p class="empty">Todavía no agregaste productos.</p></div>
+  <div style="display:flex;justify-content:space-between;margin-top:15px;font-weight:bold">Total <span id="total">$0</span></div>
+  <a class="checkout" id="checkout" href="#" target="_blank">Pedir por WhatsApp</a>
+</aside>
+<script>
+const products=[
+ {id:1,name:"Brisa Dorada",kind:"Femenino",desc:"Floral, suave y elegante.",price:28500,style:""},
+ {id:2,name:"Noche Intensa",kind:"Masculino",desc:"Amaderado, cálido y profundo.",price:32000,style:"alt2"},
+ {id:3,name:"Aura Floral",kind:"Femenino",desc:"Fresco, delicado y luminoso.",price:27000,style:"alt3"},
+ {id:4,name:"Esencia Libre",kind:"Unisex",desc:"Equilibrado y perfecto para todos los días.",price:30000,style:"alt2"},
+ {id:5,name:"Madera Noble",kind:"Masculino",desc:"Notas cálidas con mucha personalidad.",price:34500,style:""},
+ {id:6,name:"Cielo Suave",kind:"Unisex",desc:"Una fragancia fresca y versátil.",price:26000,style:"alt3"}
+];
+let cart=[];
+const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
+function render(filter="Todos"){
+ const shown=products.filter(p=>filter==="Todos"||p.kind===filter);
+ document.getElementById("products").innerHTML=shown.map(p=>`
+ <article class="product"><div class="product-art ${p.style}"><div class="mini-bottle"></div></div>
+ <div class="product-info"><div class="tag">${p.kind}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div>
+ <div class="buyrow"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">Agregar +</button></div></div></article>`).join("");
+}
+function addToCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cartline"><span>${p.name} × ${p.qty}</span><strong>${money(p.price*p.qty)}</strong></div>`).join(""):'<p class="empty">Todavía no agregaste productos.</p>';
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);document.getElementById("total").textContent=money(total);
+ const message=encodeURIComponent("Hola! Quiero hacer este pedido:\n"+cart.map(p=>`${p.name} x${p.qty} - ${money(p.price*p.qty)}`).join("\n")+"\nTotal: "+money(total));
+ // Reemplazá el número de ejemplo por tu WhatsApp con código de país, sin + ni espacios.
+ document.getElementById("checkout").href="https://wa.me/5491100000000?text="+message;
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.filter)}));
+document.getElementById("cartButton").onclick=()=>document.getElementById("cartPanel").classList.toggle("open");
+document.getElementById("closeCart").onclick=()=>document.getElementById("cartPanel").classList.remove("open");
+render();
+</script>
+</body></html>
